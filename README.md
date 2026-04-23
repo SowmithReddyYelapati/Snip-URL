@@ -35,12 +35,13 @@ A high-performance, production-ready URL shortening service built with Spring Bo
 ### 3. Create a Web Service on Render
 1. Click **New** -> **Web Service**.
 2. Connect your GitHub repository.
-3. Select **Docker** as the Runtime (Render will automatically find the `Dockerfile`).
+3. Select **Docker** as the Runtime.
 4. In the **Environment Variables** section, add:
-   - `DATABASE_URL`: (Paste your Internal Database URL here)
-   - `DATABASE_USERNAME`: (From your Render Postgres info)
-   - `DATABASE_PASSWORD`: (From your Render Postgres info)
-   - `DATABASE_DRIVER`: `org.postgresql.Driver`
+   - `SPRING_DATASOURCE_URL`: (Your Internal URL, but start it with `jdbc:postgresql://` instead of `postgres://`)
+   - `SPRING_DATASOURCE_USERNAME`: (From Render Postgres)
+   - `SPRING_DATASOURCE_PASSWORD`: (From Render Postgres)
+   - `SPRING_DATASOURCE_DRIVER`: `org.postgresql.Driver`
+   - `SPRING_JPA_DIALECT`: `org.hibernate.dialect.PostgreSQLDialect`
    - `APP_BASE_URL`: `https://your-app-name.onrender.com`
 5. Click **Create Web Service**.
 

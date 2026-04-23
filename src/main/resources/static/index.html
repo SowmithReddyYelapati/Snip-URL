@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnipURL – Intelligent URL Shortener</title>
+  <meta name="description" content="Transform long URLs into powerful short links with real-time analytics and lightning-fast redirects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background particles -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">SnipURL</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#shorten-section" class="nav-link">Shorten</a>
+      <a href="#analytics-section" class="nav-link">Analytics</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero" id="shorten-section">
+      <div class="hero-badge">🚀 Blazing Fast &middot; Redis Cached &middot; Click Analytics</div>
+      <h1 class="hero-title">
+        Shrink Links.<br />
+        <span class="gradient-text">Amplify Results.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Transform any long URL into a sleek, trackable short link in milliseconds.
+      </p>
+
+      <!-- Shorten Form -->
+      <div class="shorten-card" id="shorten-card">
+        <div class="input-row">
+          <div class="input-wrapper">
+            <span class="input-icon">🔗</span>
+            <input
+              type="url"
+              id="original-url"
+              class="url-input"
+              placeholder="Paste your long URL here..."
+              autocomplete="off"
+            />
+          </div>
+          <div class="options-row">
+            <div class="expiry-group">
+              <label for="expiry-select" class="options-label">Expires in</label>
+              <select id="expiry-select" class="expiry-select">
+                <option value="">Never</option>
+                <option value="1">1 day</option>
+                <option value="7">7 days</option>
+                <option value="30">30 days</option>
+              </select>
+            </div>
+            <div class="alias-group">
+              <label for="custom-alias" class="options-label">Custom Alias</label>
+              <input type="text" id="custom-alias" class="alias-input" placeholder="e.g. my-link" />
+            </div>
+            <button id="shorten-btn" class="shorten-btn" onclick="shortenUrl()">
+              <span class="btn-text">Shorten It</span>
+              <span class="btn-icon">→</span>
+            </button>
+          </div>
+        </div>
+        <div id="error-msg" class="error-msg hidden"></div>
+      </div>
+
+      <!-- Result Card -->
+      <div id="result-card" class="result-card hidden">
+        <div class="result-header">
+          <span class="result-badge">✅ Link Created!</span>
+        </div>
+        <div class="result-body">
+          <div class="result-main-info">
+            <div class="result-url-block">
+              <span class="result-label">Your short link</span>
+              <div class="result-url-row">
+                <a id="result-short-url" class="result-short-url" href="#" target="_blank"></a>
+                <button class="copy-btn" id="copy-btn" onclick="copyToClipboard()">
+                  <span id="copy-icon">📋</span>
+                </button>
+              </div>
+            </div>
+            <div class="result-qr-block">
+              <canvas id="qr-code"></canvas>
+            </div>
+          </div>
+          <div class="result-original-block">
+            <span class="result-label">Original URL</span>
+            <p id="result-original-url" class="result-original-url"></p>
+          </div>
+          <div class="result-meta">
+            <div class="meta-item">
+              <span class="meta-label">Expires</span>
+              <span id="result-expiry" class="meta-value">Never</span>
+            </div>
+            <button class="analytics-btn" id="analytics-trigger-btn" onclick="fetchAnalytics()">
+              📊 View Analytics
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Analytics Section -->
+    <section class="analytics-section hidden" id="analytics-section">
+      <h2 class="section-title">Link Analytics</h2>
+      <div class="analytics-grid">
+        <div class="analytics-card stat-card">
+          <div class="stat-icon">👆</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-clicks">—</span>
+            <span class="stat-label">Total Clicks</span>
+          </div>
+        </div>
+        <div class="analytics-card stat-card">
+          <div class="stat-icon">📅</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-created">—</span>
+            <span class="stat-label">Created At</span>
+          </div>
+        </div>
+        <div class="analytics-card full-width-card">
+          <div class="stat-icon">🔗</div>
+          <div class="stat-info">
+            <span class="stat-label">Destination</span>
+            <span class="stat-value small" id="stat-original">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="history-section" id="history-section">
+      <h2 class="section-title">Recent Links</h2>
+      <div id="history-list" class="history-list">
+        <p class="history-empty">Your shortened links will appear here.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>⚡ SnipURL &mdash; Powered by Spring Boot &middot; Redis &middot; H2</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
